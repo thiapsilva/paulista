@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://f1yv66svc150"]
+
+[ext_resource type="Script" uid="uid://di3b4pcfyhp2x" path="res://Scripts/teletransporte.gd" id="1_27hrk"]
+[ext_resource type="Texture2D" uid="uid://c5pjoskb6hph7" path="res://ASSETS 2/Sprites/7-Objects/2-Door/2-Opening/1.png" id="1_p3r33"]
+[ext_resource type="Texture2D" uid="uid://o7nersuqgqmr" path="res://ASSETS 2/Sprites/7-Objects/2-Door/2-Opening/2.png" id="2_27hrk"]
+[ext_resource type="Texture2D" uid="uid://ce8gxtt52jjh8" path="res://ASSETS 2/Sprites/7-Objects/2-Door/2-Opening/3.png" id="3_2fpnp"]
+[ext_resource type="Texture2D" uid="uid://boyo2of08x2s3" path="res://ASSETS 2/Sprites/7-Objects/2-Door/2-Opening/4.png" id="4_pdknn"]
+[ext_resource type="Texture2D" uid="uid://did5syutqtvd4" path="res://ASSETS 2/Sprites/7-Objects/2-Door/2-Opening/5.png" id="5_uv2ft"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8b2kc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p3r33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_27hrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2fpnp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pdknn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uv2ft")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3r33"]
+radius = 48.0
+height = 96.0
+
+[node name="Teletransporte" type="Area2D" unique_id=382112664]
+script = ExtResource("1_27hrk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=111947810]
+position = Vector2(12.5, 0)
+scale = Vector2(1.3205128, 1)
+sprite_frames = SubResource("SpriteFrames_8b2kc")
+autoplay = "default"
+frame = 3
+frame_progress = 0.4796326
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=604269481]
+position = Vector2(8, 0)
+shape = SubResource("CapsuleShape2D_p3r33")
+
+[node name="Destino" type="Marker2D" parent="." unique_id=1803109719]
+position = Vector2(-64, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

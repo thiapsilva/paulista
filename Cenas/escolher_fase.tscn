@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b1j1lkl7hnlg2"]
+
+[node name="ESCOLHER FASE" type="Node2D" unique_id=529251612]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=182759495]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=331574177]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=1717154067]
+layout_mode = 2
+
+[node name="TextureButton2" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=1106606552]
+layout_mode = 2
+
+[node name="TextureButton3" type="TextureButton" parent="CanvasLayer/HBoxContainer" unique_id=408466237]
+layout_mode = 2
